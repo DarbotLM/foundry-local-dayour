@@ -325,7 +325,9 @@ fn try_download_from_feed(
             .by_index(i)
             .map_err(|e| format!("Failed to read zip entry: {e}"))?;
 
-        let name = file.name().to_string();
+        let name = file.name()
+            .map_err(|e| format!("Failed to decode zip entry {i}: {e}"))?
+            .into_owned();
         if !name.ends_with(&format!(".{ext}")) {
             continue;
         }
